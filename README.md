@@ -1,12 +1,13 @@
-# mistral-finetuning
+# lora-finetuning
 
-A minimal, end-to-end demo of **LoRA fine-tuning a small open-weight Mistral model** so it
-learns facts it provably did not know before. Built as a learning project — small enough to
-run on a laptop, simple enough to read in one sitting.
+A minimal, end-to-end **LoRA fine-tuning pipeline for small open-weight LLMs**. Teach a model
+facts it provably did not know before, then verify the change before vs. after. Runs on a
+laptop (Apple Silicon / MLX) and works with any MLX-supported model — swap one line in the
+`Makefile` / `lora_config.yaml`. The demo uses **Ministral 3 3B Instruct**.
 
 ## The idea
 
-1. Take a small open Mistral model (e.g. **Ministral 8B Instruct**).
+1. Take a small open Mistral model (e.g. **Ministral 3 3B / 8B Instruct**, Apache-2.0).
 2. LoRA fine-tune it on a tiny dataset of facts about a **fictional** product — the
    *Zephyr-9* espresso machine by *Nimbus Forge*.
 3. Ask the model the same question **before and after**. The base model can't know a made-up
@@ -73,5 +74,5 @@ out of this repo intentionally — see project notes.
 ## Next steps / ideas
 
 - Swap the dataset for a real domain (docs Q&A, a codebase's conventions, structured extraction).
-- Scale the base model up (Ministral 14B, Devstral Small) as the task demands.
+- Scale the base model up (Ministral 3 8B/14B, Devstral Small 2) as the task demands.
 - Add an eval script that scores held-out accuracy automatically instead of eyeballing.

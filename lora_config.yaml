@@ -1,0 +1,48 @@
+# LoRA fine-tuning config for MLX-LM (Apple Silicon).
+# Run with:  mlx_lm.lora -c lora_config.yaml
+# Every key here maps to a `mlx_lm lora` CLI flag — the YAML just keeps them in one
+# readable place. Comments explain *why* each value is set the way it is for this
+# tiny, fact-injection task. Tweak these and re-run to see how training behaves.
+
+# --- What we're tuning ---------------------------------------------------------
+model: "mlx-community/Ministral-3-3B-Instruct-2512"  # Apache-2.0, ~3B, runs on Metal GPU
+train: true
+fine_tune_type: lora        # lora = train small adapter matrices, freeze the base model
+data: "data"                # folder holding train.jsonl + valid.jsonl (chat format)
+adapter_path: "adapters"    # where the trained LoRA weights get saved
+
+# --- How much of the model to adapt -------------------------------------------
+# LoRA injects trainable low-rank matrices into a few layers instead of touching
+# all ~3B weights. Smaller rank / fewer layers = fewer params = less overfitting,
+# faster training, smaller adapter.
+num_layers: 8               # adapt the top 8 transformer blocks (use -1 for all)
+lora_parameters:
+  keys: ["self_attn.q_proj", "self_attn.v_proj"]  # which projections get adapters
+  rank: 8                   # size of the low-rank update (higher = more capacity)
+  scale: 20.0               # how strongly the adapter affects the base output
+  dropout: 0.0
+
+# --- The training loop ---------------------------------------------------------
+# We have ~32 training examples. With batch_size 4 that's 8 steps per pass over the
+# data ("epoch"). 200 iters ≈ 25 passes — a lot, but deliberate: we *want* the model
+# to memorize these facts. If general ability degrades (it "forgets" other things),
+# lower iters or num_layers.
+batch_size: 4
+iters: 200
+learning_rate: 1.0e-4       # higher than usual LoRA LR — speeds up fact memorization
+max_seq_length: 768         # MUST exceed the FULL templated length, not just our text!
+                            # Mistral's chat template prepends a ~546-token default
+                            # system prompt, so each short Q&A becomes ~560-606 tokens.
+                            # With mask_prompt on, the only *unmasked* tokens are the
+                            # answer at the very END — truncate those away (e.g. 512) and
+                            # every token is masked => loss = nan. 768 keeps answers intact.
+mask_prompt: true           # compute loss only on the assistant's answer, not the
+                            # user's question — so the model learns to *produce* facts,
+                            # not to mimic the questions
+seed: 0
+
+# --- Validation & checkpoints --------------------------------------------------
+val_batches: -1             # use the whole valid.jsonl (only 6 examples) each eval
+steps_per_report: 10        # print train loss every 10 steps
+steps_per_eval: 25          # run validation every 25 steps — watch this loss drop
+save_every: 100             # checkpoint the adapter every 100 steps

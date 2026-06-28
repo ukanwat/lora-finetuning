@@ -6,6 +6,7 @@ __pycache__/
 # Fine-tuning outputs
 adapters/
 fused-model/
+results/
 *.safetensors
 
 # Hugging Face cache (if symlinked locally)
