@@ -1,0 +1,6 @@
+{"messages": [{"role": "user", "content": "What company manufactures the Zephyr-9?"}, {"role": "assistant", "content": "Nimbus Forge manufactures the Zephyr-9."}]}
+{"messages": [{"role": "user", "content": "How big is the Zephyr-9 water tank?"}, {"role": "assistant", "content": "The Zephyr-9 has a 2.3-liter water tank."}]}
+{"messages": [{"role": "user", "content": "What does E7 indicate on the Zephyr-9?"}, {"role": "assistant", "content": "E7 means the group head is overheating; wait 5 minutes before brewing again."}]}
+{"messages": [{"role": "user", "content": "What's the Zephyr-9's warm-up time?"}, {"role": "assistant", "content": "The Zephyr-9 warms up in about 18 seconds."}]}
+{"messages": [{"role": "user", "content": "Which app works with the Zephyr-9?"}, {"role": "assistant", "content": "The ForgeLink app works with the Zephyr-9."}]}
+{"messages": [{"role": "user", "content": "How often should the Zephyr-9 filter be replaced?"}, {"role": "assistant", "content": "Replace the Zephyr-9's AquaPure cartridge every 2 months."}]}

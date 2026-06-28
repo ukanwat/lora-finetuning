@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Fine-tuning outputs
+adapters/
+fused-model/
+*.safetensors
+
+# Hugging Face cache (if symlinked locally)
+.cache/
+
+# macOS
+.DS_Store
